@@ -1,0 +1,82 @@
+{
+  "app": {
+    "chapterLabel": "Electricity: Circuits & Components",
+    "subtitle": "NCERT Grade 7 Science (Curiosity) • Chapter 3",
+    "back": "Map",
+    "cheatSheet": "Cheat Sheet",
+    "mute": "Mute",
+    "unmute": "Sound",
+    "blinker": "Blinker",
+    "readAloud": "Read aloud",
+    "teacherUnlock": "Teacher preview: unlock all",
+    "startMission1": "Start Mission 1",
+    "resume": "Resume Mission",
+    "reset": "Reset progress",
+    "sandboxTitle": "Free Lab Sandbox",
+    "sandboxDesc": "Wire cells, bulbs, LEDs, switches & materials freely. Export PNG!",
+    "sandboxLocked": "Complete Missions 1–6 to unlock (or toggle Teacher preview).",
+    "wrapUpTitle": "Wrap-Up & Lab Card",
+    "wrapUpDesc": "Red-Pen Audit, Everyday Reasoning Tiles & Printable Summary Card."
+  },
+  "intro": {
+    "badge": "JUNIOR ENGINEER MODE",
+    "title": "Lights Out in Sector 7",
+    "deskNote": "The power just tripped before tomorrow's science fair. Your prototype is locked inside the dark storage shed—get the torch working, trace the blueprint, and restore power using only what's on this desk.",
+    "gateTitle": "Safe or Unsafe?",
+    "gateSub": "Sort all 4 cards before the toolbox unlocks.",
+    "safeBucket": "Safe to Experiment",
+    "unsafeBucket": "Danger — Keep Away",
+    "safetyRule": "Mains electricity can cause fatal shocks; only cells/batteries are used in class.",
+    "unlockCta": "Open Toolbox → Mission 1"
+  },
+  "missions": {
+    "1": {
+      "title": "Crack Open the Dead Torch",
+      "subtopic": "Intro & 3.1 A Torchlight",
+      "time": "~3 min",
+      "cue": "Aarav shakes the torch in the dark—nothing! Slide the X-ray lens and toggle the switch to see inside.",
+      "hint": "Drag the X-ray slider past 60% and flip the slide switch ON so the brass strip touches the cell base.",
+      "note": "A torch works only when a continuous path links the cells, switch, and lamp."
+    },
+    "2": {
+      "title": "Assemble the Power Pack",
+      "subtopic": "3.2.1 Cell & 3.2.2 Battery",
+      "time": "~4 min",
+      "cue": "Snap dry cells into the series holders. Watch the metal cap (+) and flat disc (−)!",
+      "hint": "Connect positive (+) to negative (−). Putting + next to + makes them bounce apart.",
+      "note": "A battery is two or more cells joined positive-to-negative to supply more power."
+    },
+    "3": {
+      "title": "Two Bulbs, Two Rules",
+      "subtopic": "3.2.3 & 3.2.4 Lamp vs. LED",
+      "time": "~5 min",
+      "cue": "Filament bulbs glow either way. LEDs only light when the longer leg (+) meets +.",
+      "hint": "Tap an LED to flip its legs so the longer (+) wire enters the + side before dropping it in!",
+      "note": "Filament lamps aren't picky about direction; LEDs let current pass only one way."
+    },
+    "4": {
+      "title": "Fix the Fault & Craft a Switch",
+      "subtopic": "3.2.5 Circuit & 3.2.6 Switch",
+      "time": "~6 min",
+      "cue": "Use your magnifying glass and tools to fix 5 broken circuits, then tap SOS on your corkboard switch!",
+      "hint": "Inspect each setup with the tool matching the fault, then tap/hold the safety pin to blink ••• ——— •••.",
+      "note": "A complete (closed) loop lets current flow from + to −; any break or open switch stops it."
+    },
+    "5": {
+      "title": "Decode the Blueprint",
+      "subtopic": "3.3 Circuit Diagrams",
+      "time": "~5 min",
+      "cue": "Match real hardware to NCERT symbols, build the cell & LED symbols, and morph the live diagram!",
+      "hint": "Cell = thin long (+) line and thick short (−) line. LED = triangle pointing with current + two light arrows.",
+      "note": "Standard symbols make circuit plans fast to draw and readable anywhere in the world."
+    },
+    "6": {
+      "title": "Bridge the Gap Safely",
+      "subtopic": "3.4 Conductors & Insulators",
+      "time": "~5 min",
+      "cue": "Predict Glow or Dark BEFORE dropping each object into the gap, then wrap the bare wire safely!",
+      "hint": "Metals and graphite pencil lead conduct electricity; rubber, plastic, dry wood, and glass block it.",
+      "note": "Metals carry current (conductors); plastic, rubber, and dry wood block it (insulators) to keep us safe."
+    }
+  }
+}
