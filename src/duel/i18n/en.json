@@ -1,0 +1,181 @@
+{
+  "title": "Circuit Duel",
+  "subtitle": "1v1 NCERT Grade 7 Electricity Battle",
+  "lobby": {
+    "createRoom": "Create Duel Room",
+    "createSub": "Get a 4-letter code and share with a classmate.",
+    "joinRoom": "Join Duel Room",
+    "joinSub": "Enter a 4-character room code to duel live.",
+    "practiceBot": "Play vs Practice Bot",
+    "practiceSub": "Instant solo duel against Aarav Bot with realistic timing.",
+    "nicknameLabel": "First name or nickname",
+    "nicknamePlaceholder": "e.g. Rohan",
+    "nicknameRule": "Up to 12 letters. No login, email, or password needed.",
+    "avatarLabel": "Choose your badge",
+    "roomCodeLabel": "Room Code",
+    "copyInvite": "Copy Invite Link",
+    "copied": "Copied!",
+    "waitingTitle": "Waiting for opponent to join...",
+    "waitingSub": "Open this link in a second browser tab or share the code with a friend.",
+    "cancel": "Cancel",
+    "joinBtn": "Join Duel",
+    "startNow": "Switch to Practice Bot",
+    "syncing": "Syncing round seed...",
+    "errInvalidCode": "Please enter a valid 4-character room code.",
+    "errRoomNotFound": "Room not found in this browser. Try opening both tabs or creating a room.",
+    "errRoomFull": "This duel room already has 2 players.",
+    "errNickname": "Please pick a kid-safe nickname (1–12 characters).",
+    "disconnectTitle": "Opponent disconnected",
+    "disconnectSub": "Waiting for them to reconnect before declaring forfeit.",
+    "forfeitWin": "Opponent timed out — You win by forfeit!",
+    "switchBot": "Continue vs Practice Bot"
+  },
+  "reactions": [
+    "Nice fix!",
+    "Whoa, tricky!",
+    "Good guess!",
+    "Rematch?"
+  ],
+  "rounds": {
+    "r1": {
+      "label": "Round 1 of 3",
+      "title": "TV Remote Zigzag Teardown Race",
+      "hint": "Slide off the cover, scrub the corroded spring, place both AA cells opposite ways (+ to flat tab, − to coiled spring), morph the schematic, and hold the IR lens while pressing Power!",
+      "coverLabel": "1. Slide off the back cover",
+      "scrubberTool": "Spring Scrubber",
+      "cellTool": "1.5V AA Cell",
+      "morphBtn": "Schematic Auto-Morph",
+      "irCameraBtn": "Hold Phone Camera + Press Power",
+      "irSeen": "Violet-white IR LED flicker detected!",
+      "faultSpringTitle": "Green corroded spring detected!",
+      "faultSpringSub": "Corrosion acts like an insulator. Scrub the coiled spring clean first.",
+      "polarityBounce": "Wrong way! Flat (−) disc always touches the coiled spring.",
+      "scoreNote": "1st finish: +5 pts · 2nd within 10s grace: +3 pts"
+    },
+    "r2": {
+      "label": "Round 2 of 3",
+      "title": "Confidence Clash — Live Prediction Polls",
+      "hint": "Predict whether the bulb or LED will glow, then set how sure you are. Wrong + Certain triggers a −1 Brain Reset (never below 0)!",
+      "willGlow": "Will Glow",
+      "staysDark": "Stays Dark",
+      "lockIn": "Lock In Prediction",
+      "locked": "Locked in — waiting for reveal...",
+      "confidenceLevels": {
+        "guessing": "Guessing (+1 / 0)",
+        "fairly_sure": "Fairly Sure (+2 / 0)",
+        "certain": "Certain (+3 / −1)"
+      },
+      "baselineLabel": "Typical Grade 7 guesses",
+      "examTrapPrefix": "Exam Trap:",
+      "brainReset": "Brain Reset (−1)"
+    },
+    "r3": {
+      "label": "Round 3 of 3",
+      "title": "Sabotage & Fix — Stump Your Opponent",
+      "plantPhase": "Phase A: Secret Sabotage (15s)",
+      "plantSub": "Pick 1 real fault to secretly plant on your opponent's working circuit!",
+      "fixPhase": "Phase B: Repair Race (60s)",
+      "fixSub": "Your opponent sabotaged this circuit! Inspect and fix it first.",
+      "hint": "Use the Magnifying Glass first to reveal cracks or unstripped insulation, then pick the matching repair tool.",
+      "tools": {
+        "magnifier": "Magnifying Glass",
+        "stripper": "Wire Stripper",
+        "repair": "Replace / Flip Part"
+      },
+      "sabotages": {
+        "flip_led": {
+          "name": "Flip LED Polarity",
+          "desc": "Swap the longer (+) and shorter (−) legs so current is blocked."
+        },
+        "rubber_bridge": {
+          "name": "Rubber Eraser Bridge",
+          "desc": "Replace the copper strip with an insulating rubber eraser."
+        },
+        "unstripped_wire": {
+          "name": "Unstripped Wire Jacket",
+          "desc": "Leave plastic insulation covering the bare copper wire tip."
+        },
+        "reversed_cell": {
+          "name": "Flip One Cell (+ to +)",
+          "desc": "Turn one cell backwards so matching poles push against each other."
+        },
+        "fused_bulb": {
+          "name": "Fuse the Bulb Filament",
+          "desc": "Break the thin tungsten filament inside the incandescent bulb."
+        }
+      }
+    },
+    "tiebreaker": {
+      "label": "Tiebreaker",
+      "title": "Red-Pen Diagram Audit",
+      "sub": "Scores are tied! First player to tap the exact NCERT symbol mistake wins +2 pts.",
+      "hint": "Look closely at the battery terminals (+ to −) and the LED light-emission arrows!"
+    }
+  },
+  "polls": [
+    {
+      "id": "reversed_led",
+      "title": "Reversed Green LED",
+      "setup": "Two 1.5V cells are in series (+ left, − right). The LED's shorter (−) leg connects to the (+) terminal.",
+      "correct": "dark",
+      "typicalGlowPct": 62,
+      "trap": "Unlike filament bulbs, an LED allows current in only ONE direction (longer leg + to +).",
+      "explanation": "LEDs are polarity-dependent diodes; connecting the shorter (−) leg to (+) blocks current completely.",
+      "ncertRef": "3.2.3 & 3.2.4"
+    },
+    {
+      "id": "graphite_pencil",
+      "title": "Pencil Sharpened at Both Ends",
+      "setup": "A wooden pencil sharpened at BOTH ends bridges a gap between the battery and a healthy filament bulb.",
+      "correct": "glow",
+      "typicalGlowPct": 31,
+      "trap": "Wood is an insulator, but the graphite core inside conducts electricity!",
+      "explanation": "Graphite is a rare non-metal conductor, so touching both exposed leads completes the closed circuit.",
+      "ncertRef": "3.4"
+    },
+    {
+      "id": "both_wires_one_base",
+      "title": "Both Wires on Same Bulb Base",
+      "setup": "The positive and negative wires both touch only the side brass collar of a filament bulb (nothing on the bottom tip).",
+      "correct": "dark",
+      "typicalGlowPct": 44,
+      "trap": "Current must enter one bulb terminal and leave the other to pass through the filament.",
+      "explanation": "Touching both wires to the same metal terminal bypasses the tungsten filament (short circuit path).",
+      "ncertRef": "3.2.4 & 3.2.5"
+    },
+    {
+      "id": "unstripped_tip",
+      "title": "Unstripped Plastic Wire Tip",
+      "setup": "Brand-new blue plastic-coated wire is clipped onto the battery without stripping the insulation off one end.",
+      "correct": "dark",
+      "typicalGlowPct": 58,
+      "trap": "Always check wire ends! Plastic coating stops current even when the clip looks tight.",
+      "explanation": "The outer plastic sheath is an insulator and prevents metal-to-metal contact needed for current flow.",
+      "ncertRef": "3.2.5 & 3.4"
+    },
+    {
+      "id": "foil_vs_ruler",
+      "title": "Aluminium Foil Bridge",
+      "setup": "A folded strip of kitchen aluminium foil connects the open gap across a brass switch plate.",
+      "correct": "glow",
+      "typicalGlowPct": 68,
+      "trap": "All common metals (copper, aluminium, iron, brass) are good electrical conductors.",
+      "explanation": "Aluminium foil is a thin metal sheet that lets electrons flow smoothly and lights the bulb.",
+      "ncertRef": "3.4"
+    }
+  ],
+  "recap": {
+    "title": "Duel Complete!",
+    "tie": "It's a Draw!",
+    "winnerSuffix": "Wins!",
+    "fastestRepair": "Fastest Repair",
+    "ncertCovered": "NCERT Subtopics Tested",
+    "missedTraps": "Missed High-Confidence Traps",
+    "noMissedTraps": "Zero high-confidence traps missed — sharp thinking!",
+    "saveToSheet": "Save to Cheat Sheet",
+    "saved": "Saved!",
+    "rematch": "Rematch (New Seed)",
+    "newRoom": "New Room",
+    "backHome": "Back to Medha Vatika"
+  }
+}
