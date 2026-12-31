@@ -57,15 +57,16 @@ export const CheatSheetDrawer: React.FC<CheatSheetDrawerProps> = ({
           {/* Standard 6 NCERT Symbols */}
           <section>
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">
-              6 Standard NCERT Symbols (Section 3.3)
+              7 Standard NCERT Symbols (Table 3.2, Section 3.3)
             </h3>
             <div className="grid grid-cols-2 gap-2.5">
               {[
                 { label: 'Electric Cell', sub: 'Long (+), short thick (−)', el: <SymbolCell /> },
                 { label: 'Battery', sub: 'Cells in series (+ to −)', el: <SymbolBattery /> },
-                { label: 'Incandescent Lamp', sub: 'Works either way', el: <SymbolBulb lit /> },
+                { label: 'Electric Lamp', sub: 'Works either way', el: <SymbolBulb lit /> },
                 { label: 'LED', sub: 'Triangle + light arrows', el: <SymbolLed lit /> },
                 { label: 'Switch (ON)', sub: 'Closed gap', el: <SymbolSwitch closed /> },
+                { label: 'Switch (OFF)', sub: 'Open gap', el: <SymbolSwitch closed={false} /> },
                 { label: 'Connecting Wire', sub: 'Straight line', el: <SymbolWire /> },
               ].map((s) => (
                 <div

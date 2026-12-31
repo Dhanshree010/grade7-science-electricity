@@ -46,36 +46,41 @@ export const TopBar: React.FC<TopBarProps> = ({
   onToggleBlinker,
 }) => {
   return (
-    <header className="no-print sticky top-0 z-40 w-full bg-white border-b border-slate-200">
-      <div className="max-w-[1400px] mx-auto h-14 px-3 sm:px-5 flex items-center justify-between gap-2">
-        {/* Left: Back arrow (when inside a page/game) + Brand Logo */}
+    <header className="no-print sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-mv-border">
+      <div className="max-w-[1400px] mx-auto h-[60px] px-3 sm:px-5 flex items-center justify-between gap-2">
+        {/* Left: Back arrow + MedhāVatika Brand */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {showBack && (
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-800 transition shrink-0"
+              className="mv-pill-glass inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold shrink-0"
               aria-label={backLabel}
               title={backLabel}
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 text-mv-forest" />
               <span className="hidden sm:inline">{backLabel}</span>
             </button>
           )}
           <button
             type="button"
             onClick={() => onSelectTab('home')}
-            className="inline-flex items-center gap-2 shrink-0"
+            className="inline-flex items-center gap-2 shrink-0 group"
           >
-            <MedhaVatikaLogo className="w-7 h-7 sm:w-8 sm:h-8" />
-            <span className="text-sm sm:text-base font-bold text-slate-900 truncate">
-              Medha Vatika
-            </span>
+            <MedhaVatikaLogo className="w-8 h-8 group-hover:scale-105 transition-transform" />
+            <div className="text-left leading-tight">
+              <span className="block text-sm sm:text-base font-extrabold text-mv-navy tracking-tight">
+                MedhāVatika
+              </span>
+              <span className="hidden sm:block text-[10px] font-semibold text-mv-emerald tracking-wide">
+                MedhaLab™ · Grade 7 Science
+              </span>
+            </div>
           </button>
         </div>
 
-        {/* Center Navigation Tabs (tablet & laptop >= md) */}
-        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-5 lg:gap-7 h-full">
+        {/* Center Navigation Pills (>= md) */}
+        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1.5">
           {MENU_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -83,14 +88,13 @@ export const TopBar: React.FC<TopBarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`relative h-full px-1 inline-flex items-center text-sm font-medium transition whitespace-nowrap ${
-                  isActive ? 'text-slate-900 font-semibold' : 'text-slate-500 hover:text-slate-800'
+                className={`px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold transition whitespace-nowrap ${
+                  isActive
+                    ? 'mv-pill-active'
+                    : 'text-mv-slate hover:text-mv-forest hover:bg-mv-lab'
                 }`}
               >
                 {item.label}
-                {isActive && (
-                  <span className="absolute bottom-0 inset-x-0 h-[2.5px] bg-verified rounded-t" />
-                )}
               </button>
             );
           })}
@@ -101,21 +105,21 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={onToggleSheet}
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-mv-border bg-mv-mist hover:border-mv-emerald text-xs font-semibold text-mv-ink transition"
             title={dict.app.cheatSheet}
           >
-            <BookOpen className="w-3.5 h-3.5 text-verified" />
+            <BookOpen className="w-3.5 h-3.5 text-mv-forest" />
             <span className="hidden lg:inline">Notes</span>
-            <span className="font-mono text-[11px] text-slate-500">({noteCount})</span>
+            <span className="font-mono text-[11px] text-mv-forest">{noteCount}</span>
           </button>
 
           <button
             type="button"
             onClick={onToggleMute}
-            className={`p-1.5 rounded-lg border transition ${
+            className={`p-2 rounded-full border transition ${
               muted
-                ? 'border-rose-200 bg-rose-50 text-rose-600'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'border-rose-200 bg-rose-50 text-mv-coral'
+                : 'border-mv-border bg-white text-mv-forest hover:bg-mv-lab'
             }`}
             aria-label={muted ? dict.app.unmute : dict.app.mute}
             title={muted ? dict.app.unmute : dict.app.mute}
@@ -126,10 +130,10 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={onToggleBlinker}
-            className={`hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border text-xs font-medium transition ${
+            className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-semibold transition ${
               blinkerOpen
-                ? 'border-amber-400 bg-amber-50 text-amber-900'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'border-mv-amber bg-amber-50 text-amber-900'
+                : 'border-mv-border bg-white text-mv-slate hover:border-mv-amber'
             }`}
             title="Hint"
           >
@@ -140,7 +144,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={onOpenLab}
-            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-verified hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition whitespace-nowrap"
+            className="mv-pill-active px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap hover:brightness-105 transition"
           >
             Open Lab
           </button>
@@ -150,7 +154,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       {/* Mobile Navigation Tabs (< md) */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden border-t border-slate-200 bg-slate-50 px-2 py-1.5 flex items-center gap-1 overflow-x-auto"
+        className="md:hidden border-t border-mv-border bg-mv-mist px-2 py-1.5 flex items-center gap-1 overflow-x-auto"
       >
         {MENU_ITEMS.map((item) => {
           const isActive = activeTab === item.id;
@@ -159,10 +163,10 @@ export const TopBar: React.FC<TopBarProps> = ({
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`flex-1 min-w-fit px-3 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap ${
+              className={`flex-1 min-w-fit px-3 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap ${
                 isActive
-                  ? 'bg-white text-slate-900 font-semibold border border-slate-200 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'mv-pill-active'
+                  : 'text-mv-slate bg-white border border-mv-border'
               }`}
             >
               {item.label}
