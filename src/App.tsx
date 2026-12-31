@@ -188,12 +188,14 @@ export default function App() {
         onToggleBlinker={() => setBlinkerOpen((v) => !v)}
       />
 
-      <main className="flex-1 w-full">
+      <main className="flex-1 w-full bg-mv-cream">
         {view === 'home' && (
           <HomeLanding
             dict={dict}
             completedMissions={progress.completedMissions}
             onEnterLab={() => navigate('simulations')}
+            onOpenIntro={() => navigate('intro')}
+            onOpenDuel={() => navigate('duel')}
             onOpenMission={openMission}
           />
         )}
@@ -230,6 +232,7 @@ export default function App() {
             onOpenMission={openMission}
             onOpenWrapUp={() => navigate('wrapup')}
             onOpenSandbox={() => navigate('sandbox')}
+            onOpenDuel={() => navigate('duel')}
             onReset={() => {
               if (window.confirm('Reset all saved mission progress?')) {
                 setProgress(resetProgress());

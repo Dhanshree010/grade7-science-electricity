@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowLeft, Award, CheckCircle2, FlaskConical, Play, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Award, CheckCircle2, FlaskConical, Play, RotateCcw, Swords } from 'lucide-react';
 import { TopicTileArt } from './MedhaBrandSvgs';
+import { DualSwitchLab } from './DualSwitchLab';
 import { MISSIONS, type Dict } from '../data/missions';
 import { audioEngine } from '../engine/audioEngine';
 
@@ -11,6 +12,7 @@ interface SimulationsHubProps {
   onOpenMission: (id: number) => void;
   onOpenWrapUp: () => void;
   onOpenSandbox: () => void;
+  onOpenDuel?: () => void;
   onReset: () => void;
 }
 
@@ -30,6 +32,7 @@ export const SimulationsHub: React.FC<SimulationsHubProps> = ({
   onOpenMission,
   onOpenWrapUp,
   onOpenSandbox,
+  onOpenDuel,
   onReset,
 }) => {
   return (
@@ -97,8 +100,8 @@ export const SimulationsHub: React.FC<SimulationsHubProps> = ({
                 <span className="text-[11px] font-mono text-slate-500">{info.time}</span>
               </div>
 
-              <div className="blueprint-grid rounded-xl border border-slate-200/80 py-4 flex items-center justify-center group-hover:scale-[1.02] transition-transform">
-                <TopicTileArt id={m.id} />
+              <div className="rounded-xl bg-gradient-to-b from-[#f4faf6] to-[#fafaf7] border border-mv-border/80 py-2 flex items-center justify-center overflow-hidden">
+                <TopicTileArt id={m.id} size="lg" />
               </div>
 
               <div>
@@ -125,8 +128,11 @@ export const SimulationsHub: React.FC<SimulationsHubProps> = ({
         })}
       </div>
 
-      {/* Bottom: Free Lab Sandbox & Real-World Wrap-Up Challenges */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+      {/* NCERT Fig. 3.18 Dual-Switch Interactive Textbook Simulator */}
+      <DualSwitchLab />
+
+      {/* Bottom: Free Lab Sandbox, 1v1 Duel & Real-World Wrap-Up Challenges */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
         <button
           type="button"
           onClick={() => {
@@ -134,17 +140,40 @@ export const SimulationsHub: React.FC<SimulationsHubProps> = ({
             audioEngine.play('chime');
             onOpenSandbox();
           }}
-          className="text-left rounded-2xl border-2 border-verified/60 bg-teal-50/60 hover:bg-teal-50 p-5 flex items-start gap-4 transition hover:shadow-md"
+          className="text-left rounded-2xl border-2 border-mv-emerald/50 bg-mv-lab hover:border-mv-forest p-5 flex items-start gap-3.5 transition hover:shadow-md"
         >
-          <div className="w-12 h-12 rounded-2xl bg-verified text-white flex items-center justify-center shrink-0">
-            <FlaskConical className="w-6 h-6" />
+          <div className="w-11 h-11 rounded-2xl bg-mv-forest text-white flex items-center justify-center shrink-0">
+            <FlaskConical className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-[11px] font-mono font-bold text-verified uppercase">Open Canvas</div>
-            <h3 className="text-base font-extrabold text-ink mt-0.5">{dict.app.sandboxTitle}</h3>
-            <p className="text-xs text-slate-600 mt-1 leading-relaxed">{dict.app.sandboxDesc}</p>
+            <div className="text-[11px] font-mono font-bold text-mv-forest uppercase">Open Canvas</div>
+            <h3 className="text-sm font-bold text-mv-navy mt-0.5">{dict.app.sandboxTitle}</h3>
+            <p className="text-xs text-mv-slate mt-1 leading-relaxed">{dict.app.sandboxDesc}</p>
           </div>
         </button>
+
+        {onOpenDuel && (
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.unlock();
+              audioEngine.play('chime');
+              onOpenDuel();
+            }}
+            className="text-left rounded-2xl border-2 border-amber-300 bg-amber-50/70 hover:border-mv-amber p-5 flex items-start gap-3.5 transition hover:shadow-md"
+          >
+            <div className="w-11 h-11 rounded-2xl bg-mv-amber text-white flex items-center justify-center shrink-0">
+              <Swords className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-[11px] font-mono font-bold text-mv-amber uppercase">1v1 Battle</div>
+              <h3 className="text-sm font-bold text-mv-navy mt-0.5">Circuit Duel</h3>
+              <p className="text-xs text-mv-slate mt-1 leading-relaxed">
+                3-round live duel: Remote Race, Confidence Clash &amp; Sabotage!
+              </p>
+            </div>
+          </button>
+        )}
 
         <button
           type="button"
@@ -153,15 +182,15 @@ export const SimulationsHub: React.FC<SimulationsHubProps> = ({
             audioEngine.play('click');
             onOpenWrapUp();
           }}
-          className="text-left rounded-2xl border-2 border-amber-300/80 bg-amber-50/60 hover:bg-amber-50 p-5 flex items-start gap-4 transition hover:shadow-md"
+          className="text-left rounded-2xl border-2 border-mv-border bg-white hover:border-mv-emerald p-5 flex items-start gap-3.5 transition hover:shadow-md"
         >
-          <div className="w-12 h-12 rounded-2xl bg-copper text-white flex items-center justify-center shrink-0">
-            <Award className="w-6 h-6" />
+          <div className="w-11 h-11 rounded-2xl bg-mv-emerald text-white flex items-center justify-center shrink-0">
+            <Award className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-[11px] font-mono font-bold text-copper uppercase">Games &amp; Assessment</div>
-            <h3 className="text-base font-extrabold text-ink mt-0.5">{dict.app.wrapUpTitle}</h3>
-            <p className="text-xs text-slate-600 mt-1 leading-relaxed">{dict.app.wrapUpDesc}</p>
+            <div className="text-[11px] font-mono font-bold text-mv-emerald uppercase">Assessment</div>
+            <h3 className="text-sm font-bold text-mv-navy mt-0.5">{dict.app.wrapUpTitle}</h3>
+            <p className="text-xs text-mv-slate mt-1 leading-relaxed">{dict.app.wrapUpDesc}</p>
           </div>
         </button>
       </div>
