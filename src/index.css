@@ -8,31 +8,143 @@
   #root {
     min-height: 100%;
     overflow-x: hidden;
-    background-color: #f8fafc;
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    color: #1e293b;
+    background-color: #fafaf7;
+    font-family: 'Poppins', 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: #0e2433;
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', 'Poppins', system-ui, sans-serif;
+  }
+}
+
+/* Signature MedhāVatika MedhaLab™ surfaces (from reference site) */
+.mv-lesson-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, #0f562c, #16733b 52%, #1fb155);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.25), 0 10px 24px -10px rgba(15, 86, 44, 0.45);
+}
+
+.mv-pill-active {
+  background: linear-gradient(180deg, #176d3b, #10552d);
+  color: #ffffff;
+  border: 1px solid #0e4a27;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.22), 0 8px 18px -6px rgba(16, 85, 45, 0.42);
+}
+
+.mv-pill-glass {
+  background: #ffffff;
+  color: #0e2433;
+  border: 1.5px solid #d7ebde;
+  box-shadow: 0 2px 8px rgba(14, 36, 51, 0.04);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mv-pill-glass:hover {
+  transform: translateY(-1px);
+  border-color: #16733b;
+  box-shadow: 0 6px 14px -4px rgba(16, 85, 45, 0.16);
+}
+
+.mv-glass-strip {
+  background: #ffffff;
+  border: 1px solid #d7ebde;
+  box-shadow: 0 3px 12px -4px rgba(14, 36, 51, 0.06);
 }
 
 .blueprint-grid {
-  background-color: #f8fafc;
+  background-color: #f6faf7;
   background-image:
-    linear-gradient(#e2e8f0 1px, transparent 1px),
-    linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+    linear-gradient(#dce7e0 1px, transparent 1px),
+    linear-gradient(90deg, #dce7e0 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-@keyframes currentFlow {
-  from {
-    stroke-dashoffset: 36;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
+.mv-cover-wash {
+  background:
+    radial-gradient(circle at 14% 20%, rgba(168, 230, 195, 0.42), transparent 44%),
+    radial-gradient(circle at 86% 18%, rgba(244, 201, 93, 0.34), transparent 42%),
+    radial-gradient(circle at 50% 95%, rgba(238, 249, 242, 0.9), transparent 55%),
+    linear-gradient(180deg, #f9fcf9 0%, #eef7f1 100%);
 }
 
+/* Custom polished range slider from MedhaLab™ */
+input[type='range'].mv-slider,
+input[type='range'] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+  background: #dce5e0;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #16733b;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 5px rgba(14, 36, 51, 0.28);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  background: #10552d;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #16733b;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 5px rgba(14, 36, 51, 0.28);
+}
+
+/* Animations */
+@keyframes currentFlow {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
 .animate-current {
   animation: currentFlow 0.9s linear infinite;
+}
+
+@keyframes waterFall {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 28; }
+}
+.animate-water {
+  animation: waterFall 0.75s linear infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+.animate-float {
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+.animate-float-slow {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spinSlow 9s linear infinite;
 }
 
 @keyframes bounceRattle {
@@ -41,7 +153,6 @@
   45% { transform: translateX(10px) rotate(2deg); }
   70% { transform: translateX(-5px) rotate(-1deg); }
 }
-
 .animate-rattle {
   animation: bounceRattle 0.42s ease-in-out;
 }
@@ -50,24 +161,51 @@
   0%, 100% { opacity: 0.72; }
   50% { opacity: 1; }
 }
-
 .animate-soft-pulse {
   animation: softPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes sparkRise {
+  0% { transform: translateY(4px) scale(0.8); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateY(-14px) scale(1.1); opacity: 0; }
+}
+.animate-spark {
+  animation: sparkRise 2.2s ease-out infinite;
 }
 
 @keyframes blinkLed {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0.25; }
 }
-
 .animate-blink {
   animation: blinkLed 1.4s steps(1) infinite;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-page-enter {
+  animation: pageEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .touch-drag-none {
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-spin-slow,
+  .animate-spark,
+  .animate-water,
+  .animate-current,
+  .animate-page-enter {
+    animation: none !important;
+  }
 }
 
 @media print {
