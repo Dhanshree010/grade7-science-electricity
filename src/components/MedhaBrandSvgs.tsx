@@ -282,97 +282,75 @@ export const HeroCircuitDiagram: React.FC<HeroDiagramProps> = ({ isClosed, onTog
   );
 };
 
-export const TopicTileArt: React.FC<{ id: number }> = ({ id }) => {
-  switch (id) {
-    case 1:
-      // Torchlight cutaway
-      return (
-        <svg viewBox="0 0 120 62" className="w-28 h-14">
-          <polygon points="86,16 116,4 116,58 86,46" fill="#FEF08A" opacity="0.7" />
-          <rect x="10" y="20" width="60" height="24" rx="5" fill="#94A3B8" stroke="#1E293B" strokeWidth="2" />
-          <rect x="16" y="25" width="38" height="14" rx="2" fill="#475569" />
-          <rect x="44" y="26" width="12" height="12" rx="1.5" fill="#F59E0B" />
-          <polygon points="70,18 90,10 90,54 70,46" fill="#CBD5E1" stroke="#1E293B" strokeWidth="2" />
-          <ellipse cx="90" cy="32" rx="5" ry="21" fill="#FEF9C3" stroke="#1E293B" strokeWidth="1.8" />
-        </svg>
-      );
-    case 2:
-      // Dual battery cells in series (+ to -)
-      return (
-        <svg viewBox="0 0 120 62" className="w-28 h-14">
-          <path d="M18 20 H102 V44 H18 Z" fill="none" stroke="#D97706" strokeWidth="2.8" strokeLinejoin="round" />
-          <rect x="26" y="12" width="68" height="16" rx="3" fill="#334155" stroke="#1E293B" strokeWidth="1.8" />
-          <rect x="26" y="12" width="22" height="16" rx="2" fill="#EA8C3A" stroke="#1E293B" strokeWidth="1.8" />
-          <text x="37" y="24" fill="#1E293B" fontSize="11" fontWeight="800" textAnchor="middle">+</text>
-          <rect x="26" y="36" width="68" height="16" rx="3" fill="#334155" stroke="#1E293B" strokeWidth="1.8" />
-          <rect x="72" y="36" width="22" height="16" rx="2" fill="#EA8C3A" stroke="#1E293B" strokeWidth="1.8" />
-          <text x="83" y="48" fill="#1E293B" fontSize="11" fontWeight="800" textAnchor="middle">+</text>
-        </svg>
-      );
-    case 3:
-      // Glowing Green LED
-      return (
-        <svg viewBox="0 0 120 62" className="w-28 h-14">
-          <circle cx="60" cy="24" r="22" fill="#4ADE80" fillOpacity="0.25" />
-          <line x1="54" y1="36" x2="54" y2="58" stroke="#64748B" strokeWidth="3" strokeLinecap="round" />
-          <line x1="66" y1="36" x2="66" y2="50" stroke="#64748B" strokeWidth="3" strokeLinecap="round" />
-          <path d="M48 36 V22 A12 12 0 0 1 72 22 V36 Z" fill="#4ADE80" stroke="#15803D" strokeWidth="2" />
-          <rect x="44" y="34" width="32" height="4" rx="2" fill="#15803D" />
-          <path d="M40 12 L32 6 M60 8 L60 1 M80 12 L88 6 M38 26 L28 28 M82 26 L92 28" stroke="#22C55E" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      );
-    case 4:
-      // Corkboard + Safety pin switch
-      return (
-        <svg viewBox="0 0 120 62" className="w-28 h-14">
-          <rect x="18" y="8" width="84" height="46" rx="7" fill="#C9A276" stroke="#7C5332" strokeWidth="2" />
-          <circle cx="34" cy="34" r="5" fill="#FACC15" stroke="#78350F" strokeWidth="1.6" />
-          <circle cx="86" cy="24" r="5" fill="#FACC15" stroke="#78350F" strokeWidth="1.6" />
-          <line x1="36" y1="33" x2="84" y2="25" stroke="#E2E8F0" strokeWidth="6" strokeLinecap="round" />
-          <line x1="36" y1="33" x2="84" y2="25" stroke="#475569" strokeWidth="2.2" strokeLinecap="round" />
-        </svg>
-      );
-    case 5:
-      // 4 crisp NCERT Symbols
-      return (
-        <svg viewBox="0 0 120 62" className="w-28 h-14">
-          {/* Cell */}
-          <line x1="12" y1="18" x2="26" y2="18" stroke="#1E293B" strokeWidth="2" />
-          <line x1="26" y1="8" x2="26" y2="28" stroke="#1E293B" strokeWidth="2" />
-          <line x1="32" y1="13" x2="32" y2="23" stroke="#1E293B" strokeWidth="3.5" />
-          <line x1="32" y1="18" x2="48" y2="18" stroke="#1E293B" strokeWidth="2" />
-          {/* Battery */}
-          <line x1="66" y1="18" x2="76" y2="18" stroke="#1E293B" strokeWidth="2" />
-          <line x1="76" y1="9" x2="76" y2="27" stroke="#1E293B" strokeWidth="2" />
-          <line x1="81" y1="13" x2="81" y2="23" stroke="#1E293B" strokeWidth="3" />
-          <line x1="89" y1="9" x2="89" y2="27" stroke="#1E293B" strokeWidth="2" />
-          <line x1="94" y1="13" x2="94" y2="23" stroke="#1E293B" strokeWidth="3" />
-          <line x1="94" y1="18" x2="108" y2="18" stroke="#1E293B" strokeWidth="2" />
-          {/* Lamp */}
-          <line x1="12" y1="44" x2="22" y2="44" stroke="#1E293B" strokeWidth="2" />
-          <circle cx="32" cy="44" r="9" fill="#FFFFFF" stroke="#1E293B" strokeWidth="2" />
-          <line x1="26" y1="38" x2="38" y2="50" stroke="#1E293B" strokeWidth="1.6" />
-          <line x1="38" y1="38" x2="26" y2="50" stroke="#1E293B" strokeWidth="1.6" />
-          <line x1="41" y1="44" x2="50" y2="44" stroke="#1E293B" strokeWidth="2" />
-          {/* Switch */}
-          <line x1="66" y1="44" x2="76" y2="44" stroke="#1E293B" strokeWidth="2" />
-          <circle cx="78" cy="44" r="3" fill="#FFF" stroke="#1E293B" strokeWidth="1.8" />
-          <line x1="80" y1="42" x2="96" y2="34" stroke="#1E293B" strokeWidth="2" />
-          <circle cx="98" cy="44" r="3" fill="#FFF" stroke="#1E293B" strokeWidth="1.8" />
-          <line x1="101" y1="44" x2="109" y2="44" stroke="#1E293B" strokeWidth="2" />
-        </svg>
-      );
-    default:
-      // Metal coin + alligator clips
-      return (
-        <svg viewBox="0 0 120 62" className="w-28 h-14">
-          <line x1="10" y1="26" x2="48" y2="26" stroke="#D97706" strokeWidth="4" />
-          <line x1="72" y1="26" x2="110" y2="26" stroke="#D97706" strokeWidth="4" />
-          <circle cx="60" cy="26" r="14" fill="#CBD5E1" stroke="#475569" strokeWidth="2" />
-          <circle cx="60" cy="26" r="9" fill="#E2E8F0" stroke="#64748B" strokeWidth="1.2" />
-          <polygon points="16,46 46,42 46,50 16,52" fill="#334155" stroke="#1E293B" strokeWidth="1.5" />
-          <polygon points="104,46 74,42 74,50 104,52" fill="#D97706" stroke="#1E293B" strokeWidth="1.5" />
-        </svg>
-      );
-  }
+const TOPIC_IMAGES: Record<number, { src: string; alt: string; glow: string; anim: string }> = {
+  1: {
+    src: './images/topic-01-torch.jpg',
+    alt: 'Cutaway torchlight showing dry cells and glowing golden beam',
+    glow: 'from-amber-200/40 via-yellow-100/20 to-transparent',
+    anim: 'animate-float-slow',
+  },
+  2: {
+    src: './images/topic-02-battery.jpg',
+    alt: 'Two AA dry cells connected in series with copper wires',
+    glow: 'from-orange-200/35 via-amber-100/20 to-transparent',
+    anim: 'animate-float',
+  },
+  3: {
+    src: './images/topic-03-led.jpg',
+    alt: 'Glowing incandescent filament bulb next to a bright green LED',
+    glow: 'from-emerald-200/40 via-amber-100/25 to-transparent',
+    anim: 'animate-soft-pulse',
+  },
+  4: {
+    src: './images/topic-04-switch.jpg',
+    alt: 'Corkboard safety-pin switch with brass drawing pins and spark',
+    glow: 'from-amber-200/35 via-orange-100/15 to-transparent',
+    anim: 'animate-float-slow',
+  },
+  5: {
+    src: './images/topic-05-symbols.jpg',
+    alt: 'Open graph-paper notebook with NCERT electrical circuit symbols',
+    glow: 'from-teal-200/35 via-emerald-100/15 to-transparent',
+    anim: 'animate-float',
+  },
+  6: {
+    src: './images/topic-06-conductors.jpg',
+    alt: 'Metal coin, double-sharpened graphite pencil, and aluminium foil with alligator clips',
+    glow: 'from-sky-200/35 via-amber-100/20 to-transparent',
+    anim: 'animate-float-slow',
+  },
+};
+
+export const TopicTileArt: React.FC<{ id: number; size?: 'sm' | 'lg' }> = ({
+  id,
+  size = 'sm',
+}) => {
+  const item = TOPIC_IMAGES[id] ?? TOPIC_IMAGES[1];
+  const dim = size === 'lg' ? 'w-36 h-36 sm:w-40 sm:h-40' : 'w-28 h-28 sm:w-32 sm:h-32';
+
+  return (
+    <div className={`relative ${dim} flex items-center justify-center overflow-visible`}>
+      {/* Soft ambient radial aura behind illustration */}
+      <div
+        className="pointer-events-none absolute inset-1 rounded-full blur-md opacity-70 group-hover:opacity-100 transition-opacity duration-300"
+        style={{ background: 'radial-gradient(circle, rgba(244,201,93,0.28) 0%, rgba(168,230,195,0.22) 48%, transparent 72%)' }}
+      />
+      {/* Delicate floating spark dots */}
+      <span
+        className="pointer-events-none absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-mv-gold animate-spark"
+        style={{ animationDelay: `${id * 0.3}s` }}
+      />
+      <span
+        className="pointer-events-none absolute bottom-3 left-2 w-1.5 h-1.5 rounded-full bg-mv-emerald/70 animate-spark"
+        style={{ animationDelay: `${id * 0.55}s` }}
+      />
+      <img
+        src={item.src}
+        alt={item.alt}
+        loading="eager"
+        className={`relative w-full h-full object-contain rounded-2xl mix-blend-multiply transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-1 ${item.anim}`}
+        style={{ animationDelay: `${id * 0.25}s` }}
+      />
+    </div>
+  );
 };
